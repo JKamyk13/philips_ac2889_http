@@ -1,11 +1,19 @@
+
 {
   "domain": "philips_ac2889_http",
   "name": "Philips AC2889 HTTP",
-  "version": "0.1.0",
-  "documentation": "https://github.com/rgerganov/py-air-control",
-  "issue_tracker": "https://github.com/rgerganov/py-air-control/issues",
-  "codeowners": ["@JKamyk13"],
+  "codeowners": [
+    "@JKamyk13"
+  ],
   "config_flow": true,
+  "categories": [
+    "climate.air_purifiers_humidifiers"
+  ],
+  "documentation": "https://github.com/JKamyk13/philips_ac2889_http",
+  "issue_tracker": "https://github.com/JKamyk13/philips_ac2889_http/issues",
   "iot_class": "local_polling",
-  "requirements": ["py-air-control==2.3.0"]
+  "requirements": [
+    "py-air-control==2.3.0"
+  ],
+  "version": "0.1.0"
 }
