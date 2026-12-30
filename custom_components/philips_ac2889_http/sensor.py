@@ -9,6 +9,7 @@ from homeassistant.const import (
     UnitOfTime,
     UnitOfTemperature,
 )
+from homeassistant.helpers.entity import EntityCategory
 
 from .entity import PhilipsEntity
 
@@ -74,6 +75,7 @@ class PhilipsFilterSensor(PhilipsEntity, SensorEntity):
     """Remaining time before a filter needs maintenance."""
 
     _attr_device_class = SensorDeviceClass.DURATION
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
     _attr_icon = "mdi:air-filter"
     _attr_native_unit_of_measurement = UnitOfTime.HOURS
 
