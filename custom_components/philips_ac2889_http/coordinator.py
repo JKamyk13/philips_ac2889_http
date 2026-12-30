@@ -51,11 +51,25 @@ class PhilipsDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     async def _async_update_data(self) -> dict[str, Any]:
         try:
-            return await self.hass.async_add_executor_job(
+            status = await self.hass.async_add_executor_job(
                 _client_status, self.host
             )
         except Exception as err:
             raise UpdateFailed(f"HTTP communication failed: {err}") from err
+
+        try:
+            filters = await self.hass.async_add_executor_job(
+                _client_filters, self.host
+            )
+        except Exception as err:
+            _LOGGER.warning("Could not retrieve filter status: %s", err)
+        else:
+            if filters:
+                status.update(filters)
+            else:
+                _LOGGER.warning("The purifier returned no filter status")
+
+        return status
 
     async def async_set_values(self, values: dict[str, Any]) -> None:
         try:
@@ -63,12 +77,3 @@ class PhilipsDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             await self.async_request_refresh()
         except Exception as err:
             raise UpdateFailed(f"Could not set purifier value: {err}") from err
-
-    async def async_get_filters(self) -> dict[str, Any] | None:
-        try:
-            return await self.hass.async_add_executor_job(
-                _client_filters, self.host
-            )
-        except Exception as err:
-            _LOGGER.debug("Filter query failed: %s", err)
-            return None

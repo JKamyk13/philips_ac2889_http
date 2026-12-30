@@ -12,6 +12,7 @@ This integration is based on the [`py-air-control`](https://github.com/rgerganov
 * No cloud connection required
 * Integration with Home Assistant
 * Device configuration through the Home Assistant UI
+* Remaining time until filter cleaning or replacement
 
 ## Supported Device
 
