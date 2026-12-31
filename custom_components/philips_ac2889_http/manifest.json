@@ -15,5 +15,5 @@
   "requirements": [
     "py-air-control==2.3.0"
   ],
-  "version": "0.1.2"
+  "version": "0.1.2-1"
 }
