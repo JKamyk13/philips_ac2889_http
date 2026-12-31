@@ -42,19 +42,24 @@ class PhilipsAC2889Fan(PhilipsEntity, FanEntity):
 
     @property
     def preset_mode(self):
-        return str(self.coordinator.data.get("om", "a"))
+        speed = str(self.coordinator.data.get("om", ""))
+        return SPEED_NAMES.get(speed)
 
     @property
     def preset_modes(self):
-        return list(FAN_SPEEDS)
+        return [SPEED_NAMES[speed] for speed in FAN_SPEEDS]
 
     async def async_turn_on(
         self, percentage=None, preset_mode=None, **kwargs
     ):
         values = {"pwr": "1"}
-        if preset_mode in FAN_SPEEDS:
-            values["om"] = preset_mode
-            if preset_mode in {"1", "2", "3"}:
+        speed = next(
+            (code for code, name in SPEED_NAMES.items() if name == preset_mode),
+            None,
+        )
+        if speed is not None:
+            values["om"] = speed
+            if speed in {"1", "2", "3"}:
                 values["mode"] = "M"
 
         if percentage is not None:
@@ -85,9 +90,13 @@ class PhilipsAC2889Fan(PhilipsEntity, FanEntity):
         })
 
     async def async_set_preset_mode(self, preset_mode):
-        if preset_mode not in FAN_SPEEDS:
+        speed = next(
+            (code for code, name in SPEED_NAMES.items() if name == preset_mode),
+            None,
+        )
+        if speed is None:
             return
-        values = {"pwr": "1", "om": preset_mode}
-        if preset_mode in {"1", "2", "3"}:
+        values = {"pwr": "1", "om": speed}
+        if speed in {"1", "2", "3"}:
             values["mode"] = "M"
         await self.coordinator.async_set_values(values)
