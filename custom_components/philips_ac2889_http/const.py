@@ -14,9 +14,10 @@ SPEED_NAMES = {
 	"a": "Auto",
 }
 
-MODES = ("P", "A", "B")
+MODES = ("P", "A", "B", "M")
 MODE_NAMES = {
 	"P": "General mode",
 	"A": "Allergen mode",
 	"B": "Bacteria and virus removal mode",
+	"M": "Manual",
 }

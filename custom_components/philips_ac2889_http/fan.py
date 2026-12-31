@@ -22,6 +22,7 @@ class PhilipsAC2889Fan(PhilipsEntity, FanEntity):
         FanEntityFeature.TURN_ON
         | FanEntityFeature.TURN_OFF
         | FanEntityFeature.SET_SPEED
+        | FanEntityFeature.PRESET_MODE
     )
     _attr_percentage_step = 25
 
@@ -47,8 +48,26 @@ class PhilipsAC2889Fan(PhilipsEntity, FanEntity):
     def preset_modes(self):
         return list(FAN_SPEEDS)
 
-    async def async_turn_on(self, *args, **kwargs):
-        await self.coordinator.async_set_values({"pwr": "1"})
+    async def async_turn_on(
+        self, percentage=None, preset_mode=None, **kwargs
+    ):
+        values = {"pwr": "1"}
+        if preset_mode in FAN_SPEEDS:
+            values["om"] = preset_mode
+            if preset_mode in {"1", "2", "3"}:
+                values["mode"] = "M"
+
+        if percentage is not None:
+            if percentage == 0:
+                await self.async_turn_off()
+                return
+
+            values["mode"] = "M"
+            values["om"] = "1" if percentage <= 33 else (
+                "2" if percentage <= 66 else "3"
+            )
+
+        await self.coordinator.async_set_values(values)
 
     async def async_turn_off(self, **kwargs):
         await self.coordinator.async_set_values({"pwr": "0"})

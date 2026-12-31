@@ -39,14 +39,20 @@ def test_connection(host: str) -> dict[str, Any]:
 class PhilipsDataUpdateCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     """Poll the purifier over HTTP."""
 
-    def __init__(self, hass: HomeAssistant, host: str, name: str):
+    def __init__(
+        self,
+        hass: HomeAssistant,
+        host: str,
+        name: str,
+        scan_interval: int = DEFAULT_SCAN_INTERVAL,
+    ):
         self.host = host
         self.device_name = name
         super().__init__(
             hass,
             _LOGGER,
             name=DOMAIN,
-            update_interval=timedelta(seconds=DEFAULT_SCAN_INTERVAL),
+            update_interval=timedelta(seconds=scan_interval),
         )
 
     async def _async_update_data(self) -> dict[str, Any]:
