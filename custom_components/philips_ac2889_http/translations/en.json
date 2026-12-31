@@ -14,5 +14,15 @@
       "cannot_connect": "Could not connect to the purifier over HTTP.",
       "wrong_model": "The device does not identify itself as an AC2889."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Philips AC2889 options",
+        "data": {
+          "scan_interval": "Scan interval (seconds)"
+        }
+      }
+    }
   }
 }
