@@ -1,4 +1,4 @@
-# philips_ac2889_http
+
 # Philips AC2889 HTTP
 
 Home Assistant custom integration for controlling the **Philips AC2889/10 air purifier** over HTTP.
@@ -22,57 +22,45 @@ Currently supported:
 
 Other Philips air purifier models may work with `py-air-control`, but they have not been tested with this integration.
 
-## Installation
+Installation
 
-### HACS
+Home Assistant Marketplace
 
-This integration can be installed through **HACS** as a custom repository.
+This integration is available directly in the Home Assistant Marketplace.
 
-#### 1. Add the repository to HACS
+No custom repository needs to be added.
 
-Open **HACS → Integrations** and click the **three-dot menu** in the top-right corner.
+1. Find the integration
 
-Select **Custom repositories**.
+Open Settings → Marketplace and search for:
 
-Add the following repository:
+Philips AC2889 HTTP
 
-```text
-https://github.com/JKamyk13/philips_ac2889_http
-```
+2. Install the integration
 
-Set the category to:
+Open the integration and click Download.
 
-```text
-Integration
-```
+3. Restart Home Assistant
 
-Then click **Add**.
-
-#### 2. Install the integration
-
-After adding the repository, open it in HACS and click **Download**.
-
-You can also use the button below to open the repository directly in HACS:
-
-[![Open your Home Assistant instance and show the repository](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=JKamyk13&repository=philips_ac2889_http)
-
-#### 3. Restart Home Assistant
-
-After the installation is complete, restart Home Assistant.
+After the installation is complete, restart Home Assistant if required.
 
 Then go to:
 
-**Settings → Devices & services → Add Integration**
+Settings → Devices & services → Add Integration
 
 Search for:
 
-**Philips AC2889 HTTP**
+Philips AC2889 HTTP
 
 Select the integration and follow the configuration steps.
 
-### Manual installation
-Download the repository as a ZIP file and extract it.
-Open the extracted repository and copy:
+You can also use the button below to open the integration setup directly in your Home Assistant instance:
+
+[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=philips_ac2889_http)
+
+Manual installation
+
+Download the repository as a ZIP file and extract it. Open the extracted repository and copy:
 
 custom_components/philips_ac2889_http/
 
@@ -82,18 +70,15 @@ Paste the folder into:
 
 The final structure should be:
 
-     config/ 
-     └── custom_components/ 
-          └── philips_ac2889_http/ 
-               ├── __init__.py 
-               ├── manifest.json 
-               ├── config_flow.py 
-               └── ...
+config/
+ └── custom_components/
+      └── philips_ac2889_http/
+           ├── __init__.py
+           ├── manifest.json
+           ├── config_flow.py
+           └── ...
 
-Restart Home Assistant.
-Go to Settings → Devices & services → Add Integration.
-Search for Philips AC2889 HTTP and follow the configuration steps.
-
+Restart Home Assistant. Go to Settings → Devices & services → Add Integration. Search for Philips AC2889 HTTP and follow the configuration steps.
 
 ## Requirements
 
