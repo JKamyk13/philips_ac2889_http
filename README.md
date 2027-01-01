@@ -22,9 +22,9 @@ Currently supported:
 
 Other Philips air purifier models may work with `py-air-control`, but they have not been tested with this integration.
 
-Installation
+## Installation
 
-Home Assistant Marketplace
+### Home Assistant Marketplace
 
 This integration is available directly in the Home Assistant Marketplace.
 
@@ -58,7 +58,7 @@ You can also use the button below to open the integration setup directly in your
 
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=philips_ac2889_http)
 
-Manual installation
+### Manual installation
 
 Download the repository as a ZIP file and extract it. Open the extracted repository and copy:
 
